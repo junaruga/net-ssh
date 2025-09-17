@@ -1074,6 +1074,7 @@ module Transport
     hmacs = Net::SSH::Transport::HMAC::MAP.keys + ["implicit"]
     implicit_ciphers = %w[chacha20-poly1305@openssh.com aes256-gcm@openssh.com aes128-gcm@openssh.com]
 
+    zlib_ng_skip_count = 0
     ciphers.each do |cipher_name|
       unless Net::SSH::Transport::CipherFactory.supported?(cipher_name) && PACKETS.key?(cipher_name)
         puts "Skipping packet stream test for #{cipher_name}"
@@ -1087,7 +1088,6 @@ module Transport
         next
       end
 
-      zlib_ng_skip_count = 0
       hmacs.each do |hmac_name|
         [false, :standard].each do |compress|
           next if (hmac_name != "implicit" && implicit_ciphers.include?(cipher_name)) ||
