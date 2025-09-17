@@ -1087,6 +1087,7 @@ module Transport
         next
       end
 
+      zlib_ng_skip_count = 0
       hmacs.each do |hmac_name|
         [false, :standard].each do |compress|
           next if (hmac_name != "implicit" && implicit_ciphers.include?(cipher_name)) ||
@@ -1122,7 +1123,8 @@ module Transport
 
           define_method("test_enqueue_packet_with_#{cipher_method_name}_and_#{hmac_method_name}_and_#{compress}_compression") do
             if compress == :standard && Zlib.zlib_version.include?("zlib-ng")
-              puts "Skipping zlib #{cipher_method_name} and #{hmac_method_name} and #{compress} compression test for zlib-ng"
+              zlib_ng_skip_count += 1
+              puts "[#{zlib_ng_skip_count}] Skipping zlib #{cipher_method_name} and #{hmac_method_name} and #{compress} compression test for zlib-ng"
               next
             end
 
